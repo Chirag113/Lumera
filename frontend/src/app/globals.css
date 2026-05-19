@@ -1,0 +1,196 @@
+.feature-glass-card {
+  background: linear-gradient(180deg, #eafafd 0%, #6b7a89 100%);
+  border-radius: 2rem;
+  border: 1.5px solid #b2e9f7;
+  box-shadow: 0 12px 48px 0 #2dd4bf33, 0 2px 8px 0 #0003;
+  transition: box-shadow .28s, border-color .28s;
+  color: #101a2a;
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+}
+.feature-glass-card:hover {
+  box-shadow: 0 24px 64px 0 #2dd4bf55, 0 8px 24px 0 #0005;
+  border-color: #2dd4bf;
+}
+@import "tailwindcss";
+
+
+
+
+:root {
+  --background: #181c2f;
+  --background-2: #23244a;
+  --foreground: #f8fafc;
+  --muted: #b6c2d1;
+  --accent-primary: #a084ee;
+  --accent-2: #6f6ee8;
+  --accent-3: #6ee7b7;
+  --accent-4: #f472b6;
+  --accent-5: #7f5af0;
+  --accent-6: #6246ea;
+  --accent-7: #53389e;
+  --accent-8: #c084fc;
+  --accent-9: #a21caf;
+  --glass: rgba(24,28,47,0.98);
+  --glass-2: rgba(35,36,74,0.98);
+  --card-border: rgba(160,132,238,0.22);
+  --card-glow: rgba(127,90,240,0.18);
+
+  /* Typography scale */
+  --font-sans: 'Poppins', 'Inter', system-ui, sans-serif;
+  --fs-h1: clamp(1.3rem, 1.1rem + 1vw, 2rem);      /* ~20–32px */
+  --fs-h2: clamp(1.1rem, 1rem + 0.7vw, 1.5rem);    /* ~17–24px */
+  --fs-h3: clamp(1rem, 0.95rem + 0.4vw, 1.2rem);   /* ~16–19px */
+  --fs-lead: clamp(0.98rem, 0.95rem + 0.2vw, 1.1rem); /* ~15.7–17.6px */
+  --fs-body: clamp(0.92rem, 0.9rem + 0.1vw, 1rem); /* ~14.7–16px */
+  --fs-small: clamp(0.75rem, 0.7rem + 0.1vw, 0.85rem); /* ~12–13.6px */
+  --lh-tight: 1.15;
+  --lh-snug: 1.25;
+  --lh-normal: 1.45;
+  --lh-relaxed: 1.65;
+  --ls-tight: -0.01em;
+  --ls-slight: -0.005em;
+  --ls-normal: 0;
+  --ls-wide: 0.08em;
+}
+
+
+
+
+
+
+html, body {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #181c2f 0%, #23244a 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  scroll-behavior: smooth;
+}
+
+
+
+
+
+/* Element defaults for consistent type scale */
+h1 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  font-weight: 800;
+}
+h2 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-slight);
+  font-weight: 700;
+}
+h3 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-normal);
+  font-weight: 700;
+}
+p {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+}
+small, .caption {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: var(--lh-normal);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* Utility classes to opt-in anywhere */
+.heading-1 { font-size: var(--fs-h1); line-height: var(--lh-tight); letter-spacing: var(--ls-tight); font-weight: 800; font-family: var(--font-sans); }
+.heading-2 { font-size: var(--fs-h2); line-height: var(--lh-snug); letter-spacing: var(--ls-slight); font-weight: 700; font-family: var(--font-sans); }
+.heading-3 { font-size: var(--fs-h3); line-height: var(--lh-snug); letter-spacing: var(--ls-normal); font-weight: 700; font-family: var(--font-sans); }
+.lead { font-size: var(--fs-lead); line-height: var(--lh-relaxed); font-weight: 500; font-family: var(--font-sans); }
+.body-text { font-size: var(--fs-body); line-height: var(--lh-relaxed); font-weight: 400; font-family: var(--font-sans); }
+.caption { font-weight: 500; }
+
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(35,36,74,0.98) 0%, rgba(160,132,238,0.12) 100%);
+  backdrop-filter: blur(32px) saturate(200%);
+  border-radius: 1.5rem;
+  border: 2.5px solid var(--accent-primary);
+  box-shadow: 0 8px 32px 0 var(--card-glow), 0 2px 8px 0 #000a;
+  transition: transform .28s, box-shadow .28s, background .28s, border-color .28s;
+}
+.glass-card:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 32px 80px var(--accent-primary), 0 12px 32px rgba(0,0,0,0.9);
+  border-color: var(--accent-2);
+}
+
+
+
+
+
+
+/* Button font size and style (right-sized) */
+.btn-ghost {
+  background: linear-gradient(90deg, #7f5af0 0%, #a084ee 100%);
+  border: 2.5px solid #a084ee;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem; /* balanced button text */
+  padding: 0.9rem 2rem;
+  border-radius: 1rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 24px 0 var(--card-glow);
+  transition: all .18s;
+}
+.btn-ghost:hover {
+  background: linear-gradient(90deg, #a084ee 0%, #7f5af0 100%);
+  border-color: #7f5af0;
+  color: #fff;
+  transform: translateY(-2px) scale(1.09);
+}
+
+.accent-track {
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.accent-fill {
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-2));
+  height: 100%;
+  transition: width 900ms cubic-bezier(.2,.9,.3,1);
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(24px);}
+  to { opacity:1; transform: translateY(0);}
+}
+@keyframes float {
+  0%,100%{ transform: translateY(0);}
+  50%{ transform: translateY(-10px);}
+}
+@keyframes scan {
+  0% { transform: translateY(-120%); opacity: .06;}
+  45% { transform: translateY(20%); opacity: .18;}
+  100% { transform: translateY(120%); opacity: .06;}
+}
+.animate-fadeUp { animation: fadeUp .7s cubic-bezier(.2,.9,.3,1) both;}
+.animate-float { animation: float 3.6s ease-in-out infinite;}
+.animate-scan { animation: scan 3.8s linear infinite;}
+
+::-webkit-scrollbar { width: 10px; background: transparent;}
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg,var(--accent-primary),var(--accent-2)); border-radius: 8px;}
+::selection { background: rgba(45,212,191,0.18); color: var(--background);}
+
+/* Hide Next.js dev overlay watermark */
+nextjs-portal,
+[data-nextjs-dialog-overlay],
+[data-nextjs-toast],
+.__next-dev-indicator {
+  display: none !important;
+}
